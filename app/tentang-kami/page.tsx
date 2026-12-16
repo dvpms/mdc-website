@@ -6,6 +6,7 @@ import {
   StaggerCard,
   StaggerGrid,
 } from "@/components/ui/MotionPrimitives";
+import { GsapHistoryChronicle } from "@/components/ui/GsapStorytelling";
 import {
   CHIEF_VALUES,
   ELDERS,
@@ -55,22 +56,32 @@ export default function TentangKamiPage() {
               Sejarah Singkat (1988 - 2026)
             </h2>
           </FadeInView>
-          <StaggerGrid className="mt-6 grid grid-cols-1 items-stretch gap-[20px] sm:grid-cols-2 lg:grid-cols-4">
-            {HISTORY_TIMELINE.map((item) => (
-              <StaggerCard key={item.year} className="h-full" hoverLift>
-                <article className="card-hover-light flex h-full flex-col gap-[10px] rounded-[10px] border-[1.5px] border-[#DCDCDC] bg-white p-[20px]">
-                  <div>
-                    <span className="inline-block rounded-[6px] bg-[#0A0A0A] px-[12px] py-[6px] text-[13px] leading-none font-bold text-white">
-                      {item.year}
-                    </span>
+          <div className="mt-6">
+            <GsapHistoryChronicle
+              years={HISTORY_TIMELINE.map((item) => item.year)}
+            >
+              <div className="grid grid-cols-1 items-stretch gap-[20px] sm:grid-cols-2 lg:grid-cols-4">
+                {HISTORY_TIMELINE.map((item) => (
+                  <div
+                    key={item.year}
+                    data-gsap-history-card
+                    className="h-full"
+                  >
+                    <article className="card-hover-light flex h-full flex-col gap-[10px] rounded-[10px] border-[1.5px] border-[#DCDCDC] bg-white p-[20px]">
+                      <div>
+                        <span className="inline-block rounded-[6px] bg-[#0A0A0A] px-[12px] py-[6px] text-[13px] leading-none font-bold text-white">
+                          {item.year}
+                        </span>
+                      </div>
+                      <p className="text-[15px] leading-[1.5] text-[#404040]">
+                        {item.description}
+                      </p>
+                    </article>
                   </div>
-                  <p className="text-[15px] leading-[1.5] text-[#404040]">
-                    {item.description}
-                  </p>
-                </article>
-              </StaggerCard>
-            ))}
-          </StaggerGrid>
+                ))}
+              </div>
+            </GsapHistoryChronicle>
+          </div>
         </section>
 
         {/* Nilai Inti: C.H.I.E.F */}

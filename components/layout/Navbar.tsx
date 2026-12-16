@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { NAV_LINKS, SECRETARIAT_INFO } from "@/lib/data/mdc-data";
 import { useIntroTransition } from "@/components/ui/IntroScreenTransition";
+import { GsapScrollProgress } from "@/components/ui/GsapStorytelling";
 
 const EASE_DRAWER = [0.32, 0.72, 0, 1] as const;
 
@@ -266,6 +267,7 @@ export function Navbar() {
       <Suspense fallback={<NavbarFallback />}>
         <NavbarInteractive />
       </Suspense>
+      <GsapScrollProgress />
     </header>
   );
 }

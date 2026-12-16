@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import type { WhatsOnSlide } from "@/lib/data/mdc-data";
 import { FadeInView } from "@/components/ui/MotionPrimitives";
+import { ImageLightbox } from "@/components/ui/ImageLightbox";
 
 const EASE_OUT_STRONG = [0.23, 1, 0.32, 1] as const;
 
@@ -34,6 +35,8 @@ export function WhatsOnCarousel({ slides }: WhatsOnCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const didDragRef = useRef(false);
 
   const count = slides.length;
   const hasMultiple = count > 1;
@@ -58,15 +61,22 @@ export function WhatsOnCarousel({ slides }: WhatsOnCarouselProps) {
   }, [activeIndex, goTo]);
 
   useEffect(() => {
-    if (!hasMultiple || isPaused) return;
+    if (!hasMultiple || isPaused || isLightboxOpen) return;
     const timer = window.setInterval(() => {
       setDirection(1);
       setActiveIndex((prev) => (prev + 1) % count);
     }, 6500);
     return () => window.clearInterval(timer);
-  }, [hasMultiple, isPaused, count, activeIndex]);
+  }, [hasMultiple, isPaused, isLightboxOpen, count, activeIndex]);
+
+  function handleDragStart() {
+    didDragRef.current = false;
+  }
 
   function handleDragEnd(_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) {
+    if (Math.abs(info.offset.x) > 6) {
+      didDragRef.current = true;
+    }
     if (!hasMultiple) return;
     const swipeThreshold = 45;
     const velocityThreshold = 250;
@@ -81,6 +91,14 @@ export function WhatsOnCarousel({ slides }: WhatsOnCarouselProps) {
     ) {
       handlePrev();
     }
+  }
+
+  function handleOpenLightbox() {
+    if (didDragRef.current) {
+      didDragRef.current = false;
+      return;
+    }
+    setIsLightboxOpen(true);
   }
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLElement>) {
@@ -190,10 +208,16 @@ export function WhatsOnCarousel({ slides }: WhatsOnCarouselProps) {
                 drag={hasMultiple ? "x" : false}
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={0.14}
+                onDragStart={handleDragStart}
                 onDragEnd={handleDragEnd}
                 className="flex min-h-[260px] flex-col items-center gap-7 lg:flex-row lg:gap-[36px]"
               >
-                <div className="media-zoom-wrap relative h-[220px] w-full shrink-0 overflow-hidden rounded-[10px] border border-[#2A2A2A] sm:h-[260px] lg:w-[460px]">
+                <button
+                  type="button"
+                  onClick={handleOpenLightbox}
+                  aria-label={`Perbesar gambar: ${currentSlide.title}`}
+                  className="media-zoom-wrap group relative h-[220px] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-[10px] border border-[#2A2A2A] bg-[#0A0A0A] text-left sm:h-[260px] lg:w-[460px]"
+                >
                   <Image
                     src={currentSlide.image}
                     alt={currentSlide.title}
@@ -201,7 +225,26 @@ export function WhatsOnCarousel({ slides }: WhatsOnCarouselProps) {
                     sizes="(max-width: 1024px) 100vw, 460px"
                     className="media-zoom-img pointer-events-none object-cover select-none"
                   />
-                </div>
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-[6px] border border-[#525252] bg-[#0A0A0A] px-2.5 py-1.5 text-[11px] font-bold text-white transition-colors group-hover:bg-white group-hover:text-[#0A0A0A]">
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M15 3h6v6" />
+                      <path d="M9 21H3v-6" />
+                      <path d="M21 3l-7 7" />
+                      <path d="M3 21l7-7" />
+                    </svg>
+                    <span>Layar Penuh</span>
+                  </span>
+                </button>
 
                 <div className="flex flex-1 flex-col items-start gap-[14px]">
                   <span className="inline-block rounded-[6px] border border-[#525252] bg-[#262626] px-[12px] py-[6px] text-[13px] leading-none font-bold text-white uppercase">
@@ -296,6 +339,21 @@ export function WhatsOnCarousel({ slides }: WhatsOnCarouselProps) {
           </article>
         </FadeInView>
       </div>
+
+      <ImageLightbox
+        isOpen={isLightboxOpen}
+        src={currentSlide.image}
+        alt={currentSlide.title}
+        badge={currentSlide.badge}
+        counterText={
+          hasMultiple
+            ? `${String(activeIndex + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}`
+            : undefined
+        }
+        onClose={() => setIsLightboxOpen(false)}
+        onPrev={hasMultiple ? handlePrev : undefined}
+        onNext={hasMultiple ? handleNext : undefined}
+      />
     </section>
   );
 }

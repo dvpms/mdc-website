@@ -15,37 +15,45 @@ import {
   StaggerCard,
   StaggerGrid,
 } from "@/components/ui/MotionPrimitives";
+import {
+  GsapDiscipleshipStory,
+  GsapHeroParallax,
+} from "@/components/ui/GsapStorytelling";
 
 export default function HomePage() {
   return (
     <div className="bg-white text-[#0A0A0A]">
       {/* Section 1: Hero D1 - Pure Widescreen Cinema Poster */}
-      <section className="dark-surface relative overflow-hidden bg-[#0A0A0A] text-white">
-        <div className="relative mx-auto w-full max-w-[1440px]">
-          {/* Upper Congregation Photo with subtle Framer Motion settle */}
-          <div className="relative h-[260px] w-full overflow-hidden sm:h-[460px] lg:h-[680px]">
-            <HeroPhotoMotion className="relative h-full w-full">
-              <Image
-                src="/images/mdc/hero-mdc-family.jpg"
-                alt="Jemaat Keluarga MDC Jakarta beribadah bersama"
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover object-top"
+      <GsapHeroParallax>
+        <section className="dark-surface relative overflow-hidden bg-[#0A0A0A] text-white">
+          <div className="relative mx-auto w-full max-w-[1440px]">
+            {/* Upper Congregation Photo with GSAP parallax + Framer Motion settle */}
+            <div className="relative h-[260px] w-full overflow-hidden sm:h-[460px] lg:h-[680px]">
+              <div data-gsap-hero-media className="relative h-full w-full">
+                <HeroPhotoMotion className="relative h-full w-full">
+                  <Image
+                    src="/images/mdc/hero-mdc-family.jpg"
+                    alt="Jemaat Keluarga MDC Jakarta beribadah bersama"
+                    fill
+                    priority
+                    sizes="100vw"
+                    className="object-cover object-top"
+                  />
+                </HeroPhotoMotion>
+              </div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(180deg, rgba(10, 10, 10, 0) 0%, rgba(10, 10, 10, 0) 62%, rgba(10, 10, 10, 0.82) 86%, rgb(10, 10, 10) 100%)",
+                }}
               />
-            </HeroPhotoMotion>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{
-                backgroundImage:
-                  "linear-gradient(180deg, rgba(10, 10, 10, 0) 0%, rgba(10, 10, 10, 0) 62%, rgba(10, 10, 10, 0.82) 86%, rgb(10, 10, 10) 100%)",
-              }}
-            />
-          </div>
+            </div>
 
-          {/* Centered Lower Stage with Orchestrated Stagger */}
-          <HeroStagger className="relative z-10 -mt-[44px] flex flex-col items-center px-5 pb-10 text-center sm:-mt-[72px] sm:px-8 sm:pb-12 lg:-mt-[84px] lg:px-16 lg:pb-[46px]">
+            {/* Centered Lower Stage with Orchestrated Stagger + GSAP Parallax */}
+            <div data-gsap-hero-copy>
+              <HeroStagger className="relative z-10 -mt-[44px] flex flex-col items-center px-5 pb-10 text-center sm:-mt-[72px] sm:px-8 sm:pb-12 lg:-mt-[84px] lg:px-16 lg:pb-[46px]">
             <HeroItem>
               <p className="font-serif text-[15px] leading-[1.3] italic text-[#D9D9D9] sm:text-[20px] lg:text-[24px]">
                 Selamat datang di Keluarga MDC Jakarta
@@ -81,9 +89,11 @@ export default function HomePage() {
                 </a>
               </div>
             </HeroItem>
-          </HeroStagger>
-        </div>
-      </section>
+              </HeroStagger>
+            </div>
+          </div>
+        </section>
+      </GsapHeroParallax>
 
       {/* Section 2: Jadwal Ibadah Minggu (Satu Keluarga, Tiga Lokasi) */}
       <section className="bg-white py-12 sm:py-16 lg:py-[72px]">
@@ -188,25 +198,35 @@ export default function HomePage() {
             </div>
           </FadeInView>
 
-          <StaggerGrid className="mt-8 grid grid-cols-1 items-stretch gap-[24px] md:grid-cols-3">
-            {DISCIPLESHIP_STAGES.map((stage) => (
-              <StaggerCard key={stage.step} className="h-full" hoverLift>
-                <article className="card-hover-light flex h-full flex-col gap-[12px] rounded-[12px] border-[1.5px] border-[#DCDCDC] bg-white p-[28px]">
-                  <div>
-                    <span className="inline-block rounded-[6px] bg-[#0A0A0A] px-[12px] py-[6px] text-[13px] leading-none font-bold text-white uppercase">
-                      {stage.step}
-                    </span>
+          <div className="mt-8">
+            <GsapDiscipleshipStory
+              steps={DISCIPLESHIP_STAGES.map((s) => s.step)}
+            >
+              <div className="grid grid-cols-1 items-stretch gap-[24px] md:grid-cols-3">
+                {DISCIPLESHIP_STAGES.map((stage) => (
+                  <div
+                    key={stage.step}
+                    data-gsap-story-card
+                    className="h-full"
+                  >
+                    <article className="card-hover-light flex h-full flex-col gap-[12px] rounded-[12px] border-[1.5px] border-[#DCDCDC] bg-white p-[28px]">
+                      <div>
+                        <span className="inline-block rounded-[6px] bg-[#0A0A0A] px-[12px] py-[6px] text-[13px] leading-none font-bold text-white uppercase">
+                          {stage.step}
+                        </span>
+                      </div>
+                      <h3 className="font-serif text-[20px] leading-[1.3] font-semibold text-[#0A0A0A]">
+                        {stage.title}
+                      </h3>
+                      <p className="text-[15px] leading-[1.5] text-[#404040]">
+                        {stage.previewDescription}
+                      </p>
+                    </article>
                   </div>
-                  <h3 className="font-serif text-[20px] leading-[1.3] font-semibold text-[#0A0A0A]">
-                    {stage.title}
-                  </h3>
-                  <p className="text-[15px] leading-[1.5] text-[#404040]">
-                    {stage.previewDescription}
-                  </p>
-                </article>
-              </StaggerCard>
-            ))}
-          </StaggerGrid>
+                ))}
+              </div>
+            </GsapDiscipleshipStory>
+          </div>
         </div>
       </section>
 

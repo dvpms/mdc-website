@@ -11,6 +11,7 @@ import {
   StaggerCard,
   StaggerGrid,
 } from "@/components/ui/MotionPrimitives";
+import { GsapHeroParallax } from "@/components/ui/GsapStorytelling";
 import { SATELLITES, SECRETARIAT_INFO } from "@/lib/data/mdc-data";
 
 export function generateStaticParams() {
@@ -49,24 +50,30 @@ export default async function SatelliteDetailPage({
 
   return (
     <div className="bg-white text-[#0A0A0A]">
-      {/* Satellite Hero Backdrop */}
-      <section className="dark-surface relative overflow-hidden bg-[#0A0A0A] pb-28 pt-12 text-white sm:pb-32 sm:pt-16">
-        <HeroPhotoMotion className="absolute inset-0">
-          <Image
-            src={satellite.image}
-            alt={`${satellite.name} - ${satellite.venue}`}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
+      {/* Satellite Hero Backdrop with GSAP Parallax + Framer Motion Entrance */}
+      <GsapHeroParallax>
+        <section className="dark-surface relative overflow-hidden bg-[#0A0A0A] pb-28 pt-12 text-white sm:pb-32 sm:pt-16">
+          <div data-gsap-hero-media className="absolute inset-0">
+            <HeroPhotoMotion className="relative h-full w-full">
+              <Image
+                src={satellite.image}
+                alt={`${satellite.name} - ${satellite.venue}`}
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover"
+              />
+            </HeroPhotoMotion>
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[#0A0A0A]/80"
           />
-        </HeroPhotoMotion>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[#0A0A0A]/80"
-        />
 
-        <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
+          <div
+            data-gsap-hero-copy
+            className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16"
+          >
           <HeroStagger>
             <HeroItem>
               <span className="inline-block rounded-[6px] border border-[#525252] bg-[#262626] px-[12px] py-[6px] text-[13px] leading-none font-bold text-white uppercase">
@@ -113,8 +120,9 @@ export default async function SatelliteDetailPage({
               </div>
             </HeroItem>
           </HeroStagger>
-        </div>
-      </section>
+          </div>
+        </section>
+      </GsapHeroParallax>
 
       {/* Z-Axis Bridging 2 Equal-Height Cards: Jadwal & Lokasi */}
       <section className="relative z-10 -mt-[76px] pb-12 sm:-mt-[84px]">

@@ -10,6 +10,7 @@ import {
   StaggerCard,
   StaggerGrid,
 } from "@/components/ui/MotionPrimitives";
+import { ImageLightbox } from "@/components/ui/ImageLightbox";
 
 type FilterSlug = "all" | "wisma-76" | "bekasi" | "serpong";
 
@@ -24,6 +25,7 @@ const EASE_OUT_STRONG = [0.23, 1, 0.32, 1] as const;
 
 export function AcaraFilterClient() {
   const [selected, setSelected] = useState<FilterSlug>("all");
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
   const visibleSessions =
     selected === "all"
@@ -89,7 +91,12 @@ export function AcaraFilterClient() {
             className="card-hover-light shadow-bridge rounded-[14px] border-[1.5px] border-[#DCDCDC] bg-white p-6 lg:p-[28px]"
           >
             <div className="flex flex-col items-center gap-7 lg:flex-row lg:gap-[32px]">
-              <div className="media-zoom-wrap relative h-[220px] w-full shrink-0 overflow-hidden rounded-[10px] bg-[#141414] sm:h-[260px] lg:w-[460px]">
+              <button
+                type="button"
+                onClick={() => setIsLightboxOpen(true)}
+                aria-label={`Perbesar poster: ${FEATURED_NATAL_EVENT.title}`}
+                className="media-zoom-wrap group relative h-[220px] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-[10px] bg-[#141414] text-left sm:h-[260px] lg:w-[460px]"
+              >
                 <Image
                   src={FEATURED_NATAL_EVENT.image}
                   alt={FEATURED_NATAL_EVENT.title}
@@ -98,7 +105,26 @@ export function AcaraFilterClient() {
                   sizes="(max-width: 1024px) 100vw, 460px"
                   className="media-zoom-img object-cover"
                 />
-              </div>
+                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-[6px] border border-[#525252] bg-[#0A0A0A] px-2.5 py-1.5 text-[11px] font-bold text-white transition-colors group-hover:bg-white group-hover:text-[#0A0A0A]">
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M15 3h6v6" />
+                    <path d="M9 21H3v-6" />
+                    <path d="M21 3l-7 7" />
+                    <path d="M3 21l7-7" />
+                  </svg>
+                  <span>Layar Penuh</span>
+                </span>
+              </button>
 
               <div className="flex flex-1 flex-col items-start gap-[12px]">
                 <span className="inline-block rounded-[6px] bg-[#0A0A0A] px-[12px] py-[6px] text-[13px] leading-none font-bold text-white uppercase">
@@ -214,6 +240,13 @@ export function AcaraFilterClient() {
           </StaggerGrid>
         </div>
       </section>
+      <ImageLightbox
+        isOpen={isLightboxOpen}
+        src={FEATURED_NATAL_EVENT.image}
+        alt={FEATURED_NATAL_EVENT.title}
+        badge={FEATURED_NATAL_EVENT.badge}
+        onClose={() => setIsLightboxOpen(false)}
+      />
     </div>
   );
 }

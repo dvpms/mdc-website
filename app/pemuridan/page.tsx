@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { PageHeaderBridge } from "@/components/ui/PageHeaderBridge";
-import { StaggerCard, StaggerGrid } from "@/components/ui/MotionPrimitives";
+import { GsapDiscipleshipStory } from "@/components/ui/GsapStorytelling";
 import { DISCIPLESHIP_STAGES } from "@/lib/data/mdc-data";
 
 export const metadata: Metadata = {
@@ -37,39 +37,47 @@ export default function PemuridanPage() {
         </article>
       </PageHeaderBridge>
 
-      {/* 3 Equal-Height Stage Cards */}
+      {/* 3 Equal-Height Stage Cards with GSAP Scroll Storytelling Rail */}
       <section className="pb-16 pt-2">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
-          <StaggerGrid className="grid grid-cols-1 items-stretch gap-[24px] md:grid-cols-3">
-            {DISCIPLESHIP_STAGES.map((stage) => (
-              <StaggerCard key={stage.step} className="h-full" hoverLift>
-                <article className="card-hover-light flex h-full flex-col gap-[14px] rounded-[12px] border-[1.5px] border-[#DCDCDC] bg-white p-[28px]">
-                  <div>
-                    <span className="inline-block rounded-[6px] bg-[#0A0A0A] px-[12px] py-[6px] text-[13px] leading-none font-bold text-white uppercase">
-                      {stage.step}
-                    </span>
-                  </div>
-                  <h3 className="font-serif text-[22px] leading-[1.3] font-bold text-[#0A0A0A]">
-                    {stage.title}
-                  </h3>
-                  <p className="flex-1 text-[15px] leading-[1.5] text-[#404040]">
-                    {stage.description}
-                  </p>
+          <GsapDiscipleshipStory
+            steps={DISCIPLESHIP_STAGES.map((s) => s.step)}
+          >
+            <div className="grid grid-cols-1 items-stretch gap-[24px] md:grid-cols-3">
+              {DISCIPLESHIP_STAGES.map((stage) => (
+                <div
+                  key={stage.step}
+                  data-gsap-story-card
+                  className="h-full"
+                >
+                  <article className="card-hover-light flex h-full flex-col gap-[14px] rounded-[12px] border-[1.5px] border-[#DCDCDC] bg-white p-[28px]">
+                    <div>
+                      <span className="inline-block rounded-[6px] bg-[#0A0A0A] px-[12px] py-[6px] text-[13px] leading-none font-bold text-white uppercase">
+                        {stage.step}
+                      </span>
+                    </div>
+                    <h3 className="font-serif text-[22px] leading-[1.3] font-bold text-[#0A0A0A]">
+                      {stage.title}
+                    </h3>
+                    <p className="flex-1 text-[15px] leading-[1.5] text-[#404040]">
+                      {stage.description}
+                    </p>
 
-                  <div className="mt-auto pt-2">
-                    <Link
-                      href={`/formulir?tab=pemuridan&kelas=${encodeURIComponent(
-                        stage.defaultClassOption
-                      )}`}
-                      className="btn-press inline-flex h-[43px] w-fit items-center justify-center rounded-[8px] bg-[#0A0A0A] px-[24px] text-[15px] leading-none font-bold text-white hover:bg-[#262626]"
-                    >
-                      Daftar Kelas Ini
-                    </Link>
-                  </div>
-                </article>
-              </StaggerCard>
-            ))}
-          </StaggerGrid>
+                    <div className="mt-auto pt-2">
+                      <Link
+                        href={`/formulir?tab=pemuridan&kelas=${encodeURIComponent(
+                          stage.defaultClassOption
+                        )}`}
+                        className="btn-press inline-flex h-[43px] w-fit items-center justify-center rounded-[8px] bg-[#0A0A0A] px-[24px] text-[15px] leading-none font-bold text-white hover:bg-[#262626]"
+                      >
+                        Daftar Kelas Ini
+                      </Link>
+                    </div>
+                  </article>
+                </div>
+              ))}
+            </div>
+          </GsapDiscipleshipStory>
         </div>
       </section>
     </div>
