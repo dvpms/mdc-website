@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Lora, Plus_Jakarta_Sans } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { MotionProvider } from "@/components/ui/MotionPrimitives";
+import { IntroTransitionProvider } from "@/components/ui/IntroScreenTransition";
 import "./globals.css";
 
 const lora = Lora({
@@ -33,17 +35,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${lora.variable} ${plusJakartaSans.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-white text-[#0A0A0A]">
-        <a
-          href="#konten-utama"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#0A0A0A] focus:outline-2 focus:outline-[#0A0A0A]"
-        >
-          Langsung ke konten utama
-        </a>
-        <Navbar />
-        <main id="konten-utama" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <MotionProvider>
+          <IntroTransitionProvider>
+            <a
+              href="#konten-utama"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#0A0A0A] focus:outline-2 focus:outline-[#0A0A0A]"
+            >
+              Langsung ke konten utama
+            </a>
+            <Navbar />
+            <main id="konten-utama" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+          </IntroTransitionProvider>
+        </MotionProvider>
       </body>
     </html>
   );

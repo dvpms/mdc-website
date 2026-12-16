@@ -108,6 +108,17 @@ export interface BankAccountInfo {
   purpose: string;
 }
 
+export interface WhatsOnSlide {
+  id: string;
+  badge: string;
+  title: string;
+  image: string;
+  lead: string;
+  bullets: string[];
+  primaryCta: { label: string; href: string; external?: boolean };
+  secondaryCta?: { label: string; href: string; external?: boolean };
+}
+
 export const NAV_LINKS: NavLinkItem[] = [
   { label: "Beranda", href: "/" },
   { label: "Tentang Kami", href: "/tentang-kami" },
@@ -602,6 +613,59 @@ export const FEATURED_NATAL_EVENT = {
     },
   ],
 };
+
+export const WHATS_ON_SLIDES: WhatsOnSlide[] = [
+  {
+    id: "natal-2026",
+    badge: "MINGGU, 13 DESEMBER 2026",
+    title: "Perayaan Natal MDC Jakarta: Jesus For Everyone",
+    image: "/images/mdc/natal-2026.jpg",
+    lead: "Jadwal Perayaan Natal di 3 Satelit:",
+    bullets: [
+      "Wisma 76 Lt. 26: 15.00 & 18.30 WIB",
+      "Graha MDC Bekasi Lt. 1: 09.00, 12.00 & 15.00 WIB",
+      "Casa Gracia Serpong Lt. 3: 16.00 WIB",
+    ],
+    primaryCta: { label: "Info Lengkap Acara", href: "/acara" },
+    secondaryCta: {
+      label: "Ibadah Online YouTube",
+      href: SECRETARIAT_INFO.socials.youtube,
+      external: true,
+    },
+  },
+  {
+    id: "kesan-keluarga",
+    badge: "KOMUNITAS KELUARGA ROHANI",
+    title: "KESAN: Kelompok Saling Membangun",
+    image: "/images/mdc/ibadah-wisma76.jpg",
+    lead: "3 Pilar Komunitas Sel Keluarga MDC Jakarta:",
+    bullets: [
+      "Saling membangun dalam kasih dan doa bersama",
+      "Mengembangkan karunia rohani dalam keluarga kecil",
+      "Menjangkau keluar membawa terang Kristus",
+    ],
+    primaryCta: { label: "Daftar Bergabung KESAN", href: "/formulir?tab=kesan" },
+    secondaryCta: { label: "Pelayanan & KESAN", href: "/pelayanan#kesan" },
+  },
+  {
+    id: "ibadah-minggu-satelit",
+    badge: "SETIAP MINGGU · 3 SATELIT",
+    title: "Ibadah Raya Minggu & Siaran Online",
+    image: "/images/mdc/ibadah-serpong.jpg",
+    lead: "Satu keluarga rohani yang beribadah di tiga lokasi:",
+    bullets: [
+      "Satelit Wisma 76 (Slipi): Minggu 10.00 WIB",
+      "Satelit Bekasi Timur: Minggu 07.30 & 10.00 WIB",
+      "Satelit Serpong (BSD): Minggu 07.30 & 10.00 WIB",
+    ],
+    primaryCta: { label: "Jadwal & Peta Lokasi", href: "/lokasi" },
+    secondaryCta: {
+      label: "Tonton di YouTube",
+      href: SECRETARIAT_INFO.socials.youtube,
+      external: true,
+    },
+  },
+];
 
 export const BANK_ACCOUNTS: BankAccountInfo[] = [
   {

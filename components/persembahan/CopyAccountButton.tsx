@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { fireSolidAlert } from "@/lib/swal";
+
+const EASE_OUT_STRONG = [0.23, 1, 0.32, 1] as const;
 
 interface CopyAccountButtonProps {
   category: string;
@@ -37,12 +40,24 @@ export function CopyAccountButton({
   }
 
   return (
-    <button
+    <motion.button
       type="button"
+      whileHover={{ y: -1 }}
+      whileTap={{ scale: 0.96 }}
       onClick={handleCopy}
-      className="btn-press inline-flex h-[46px] shrink-0 items-center justify-center rounded-[8px] border-[1.5px] border-[#0A0A0A] bg-white px-[24px] text-[15px] leading-none font-bold text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white"
+      className="inline-flex h-[46px] min-w-[144px] shrink-0 items-center justify-center rounded-[8px] border-[1.5px] border-[#0A0A0A] bg-white px-[24px] text-[15px] leading-none font-bold text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white"
     >
-      {copied ? "Tersalin" : "Salin Nomor"}
-    </button>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={copied ? "copied" : "copy"}
+          initial={{ opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -4 }}
+          transition={{ duration: 0.16, ease: EASE_OUT_STRONG }}
+        >
+          {copied ? "✓ Tersalin" : "Salin Nomor"}
+        </motion.span>
+      </AnimatePresence>
+    </motion.button>
   );
 }

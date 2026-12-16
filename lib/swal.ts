@@ -31,6 +31,12 @@ export function fireSolidAlert({
     confirmButtonText,
     cancelButtonText,
     showCancelButton,
+    showClass: {
+      popup: "mdc-swal-show",
+    },
+    hideClass: {
+      popup: "mdc-swal-hide",
+    },
     customClass: {
       container: "mdc-swal-backdrop",
       popup: "mdc-swal-popup",

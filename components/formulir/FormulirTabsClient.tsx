@@ -2,11 +2,14 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   DISCIPLESHIP_CLASS_OPTIONS,
   SATELLITES,
 } from "@/lib/data/mdc-data";
 import { fireSolidAlert } from "@/lib/swal";
+
+const EASE_OUT_STRONG = [0.23, 1, 0.32, 1] as const;
 
 export type FormTabKey = "doa" | "baptisan" | "kesan" | "pemuridan" | "umum";
 
@@ -286,37 +289,46 @@ function FormulirFormInner({
         {TAB_ITEMS.map((tab) => {
           const isActive = activeTab === tab.key;
           return (
-            <button
+            <motion.button
               key={tab.key}
               type="button"
               role="tab"
               aria-selected={isActive}
+              whileTap={{ scale: 0.97 }}
               onClick={() => {
                 setActiveTab(tab.key);
                 setErrors({});
               }}
-              className={`btn-press inline-flex h-[43px] items-center justify-center rounded-[8px] px-[24px] text-[15px] leading-none font-bold ${
+              className={`inline-flex h-[43px] items-center justify-center rounded-[8px] px-[24px] text-[15px] leading-none font-bold transition-colors ${
                 isActive
                   ? "bg-[#0A0A0A] text-white"
                   : "border-[1.5px] border-[#DCDCDC] bg-[#F6F6F6] text-[#0A0A0A] hover:border-[#0A0A0A]"
               }`}
             >
               {tab.label}
-            </button>
+            </motion.button>
           );
         })}
       </div>
 
-      <div className="mt-6">
-        <h2 className="font-serif text-[26px] leading-[1.35] font-bold text-[#0A0A0A]">
-          Formulir {currentTabMeta.label}
-        </h2>
-        <p className="mt-1 text-[14px] text-[#404040]">
-          {currentTabMeta.description}
-        </p>
-      </div>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeTab}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.22, ease: EASE_OUT_STRONG }}
+        >
+          <div className="mt-6">
+            <h2 className="font-serif text-[26px] leading-[1.35] font-bold text-[#0A0A0A]">
+              Formulir {currentTabMeta.label}
+            </h2>
+            <p className="mt-1 text-[14px] text-[#404040]">
+              {currentTabMeta.description}
+            </p>
+          </div>
 
-      <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
+          <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
         {/* Honeypot anti-spam field */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="website_url">Website</label>
@@ -723,18 +735,21 @@ function FormulirFormInner({
         )}
 
         <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
-          <button
+          <motion.button
             type="submit"
             disabled={isSubmitting}
-            className="btn-press inline-flex h-[43px] shrink-0 items-center justify-center rounded-[8px] bg-[#0A0A0A] px-[24px] text-[15px] leading-none font-bold text-white hover:bg-[#262626] disabled:cursor-not-allowed disabled:opacity-60"
+            whileTap={{ scale: 0.97 }}
+            className="inline-flex h-[43px] shrink-0 items-center justify-center rounded-[8px] bg-[#0A0A0A] px-[24px] text-[15px] leading-none font-bold text-white transition-colors hover:bg-[#262626] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? "Mengirim..." : `Kirim ${currentTabMeta.label}`}
-          </button>
+          </motion.button>
           <p className="text-[14px] leading-[1.5] text-[#404040]">
             Konfirmasi cepat via WhatsApp tersedia setelah pengiriman.
           </p>
         </div>
       </form>
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

@@ -8,6 +8,9 @@
   --surface-charcoal: #141414;
   --border-light: #dcdcdc;
   --border-dark: #2a2a2a;
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @theme inline {
@@ -38,14 +41,177 @@ body {
 /* Subtle tactile press feedback */
 .btn-press {
   transition:
-    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 150ms var(--ease-out-strong),
     background-color 150ms ease,
     border-color 150ms ease,
     color 150ms ease;
 }
 
 .btn-press:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
+}
+
+/* Page & Panel Entrances (transform cleared to none at completion) */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-enter {
+  animation: pageEnter 280ms var(--ease-out-strong) both;
+}
+
+@keyframes panelSwapEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.panel-swap-enter {
+  animation: panelSwapEnter 220ms var(--ease-out-strong) both;
+}
+
+@keyframes heroPhotoSettle {
+  from {
+    transform: scale(1.035);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-photo-settle {
+  animation: heroPhotoSettle 950ms var(--ease-out-strong) both;
+}
+
+@keyframes heroStaggerIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-stagger-1 {
+  animation: heroStaggerIn 420ms var(--ease-out-strong) 0ms both;
+}
+
+.hero-stagger-2 {
+  animation: heroStaggerIn 420ms var(--ease-out-strong) 60ms both;
+}
+
+.hero-stagger-3 {
+  animation: heroStaggerIn 420ms var(--ease-out-strong) 120ms both;
+}
+
+.hero-stagger-4 {
+  animation: heroStaggerIn 420ms var(--ease-out-strong) 180ms both;
+}
+
+/* Scroll Reveal & Stagger Items */
+.reveal-item {
+  transition:
+    opacity 380ms var(--ease-out-strong),
+    transform 420ms var(--ease-out-strong);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-item[data-visible="false"] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+
+.reveal-item[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Desktop Nav Animated Underline */
+.nav-link-item {
+  position: relative;
+  padding-bottom: 6px;
+  padding-top: 6px;
+}
+
+.nav-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: #ffffff;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 200ms var(--ease-out-strong);
+}
+
+.nav-link-item[data-active="true"] .nav-underline {
+  transform: scaleX(1);
+}
+
+/* Pointer-gated hover lifts and media zoom (never sticky on touch) */
+.card-hover-light {
+  transition:
+    transform 220ms var(--ease-out-strong),
+    border-color 220ms ease,
+    box-shadow 220ms var(--ease-out-strong);
+}
+
+.card-hover-dark {
+  transition:
+    transform 220ms var(--ease-out-strong),
+    border-color 220ms ease,
+    box-shadow 220ms var(--ease-out-strong);
+}
+
+.media-zoom-wrap {
+  overflow: hidden;
+}
+
+.media-zoom-img {
+  transition: transform 450ms var(--ease-out-strong);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link-item:hover .nav-underline {
+    transform: scaleX(1);
+  }
+
+  .card-hover-light:hover {
+    transform: translate3d(0, -3px, 0);
+    border-color: #0a0a0a;
+    box-shadow:
+      0 4px 10px rgba(0, 0, 0, 0.06),
+      0 22px 42px -6px rgba(0, 0, 0, 0.12);
+  }
+
+  .card-hover-dark:hover {
+    transform: translate3d(0, -3px, 0);
+    border-color: #525252;
+    box-shadow:
+      0 6px 16px rgba(0, 0, 0, 0.35),
+      0 24px 44px -8px rgba(0, 0, 0, 0.55);
+  }
+
+  .card-hover-light:hover .media-zoom-img,
+  .card-hover-dark:hover .media-zoom-img,
+  .media-zoom-wrap:hover .media-zoom-img {
+    transform: scale(1.04);
+  }
 }
 
 /* Keyboard focus-visible rings for WCAG AA accessibility */
@@ -60,6 +226,36 @@ body {
 }
 
 /* Solid Monochrome SweetAlert2 Overrides (100% opaque, zero glassmorphism) */
+@keyframes mdcSwalShow {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mdcSwalHide {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.mdc-swal-show {
+  animation: mdcSwalShow 200ms var(--ease-out-strong) forwards;
+}
+
+.mdc-swal-hide {
+  animation: mdcSwalHide 150ms var(--ease-out-strong) forwards;
+}
+
 .mdc-swal-backdrop {
   background: rgba(10, 10, 10, 0.72) !important;
 }
@@ -104,7 +300,9 @@ body {
   font-weight: 700 !important;
   font-size: 0.9rem !important;
   cursor: pointer !important;
-  transition: background-color 150ms ease, transform 150ms ease !important;
+  transition:
+    background-color 150ms ease,
+    transform 150ms var(--ease-out-strong) !important;
 }
 
 .mdc-swal-confirm:hover {
@@ -112,7 +310,7 @@ body {
 }
 
 .mdc-swal-confirm:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .mdc-swal-cancel {
@@ -125,7 +323,10 @@ body {
   font-weight: 700 !important;
   font-size: 0.9rem !important;
   cursor: pointer !important;
-  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease !important;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 150ms var(--ease-out-strong) !important;
 }
 
 .mdc-swal-cancel:hover {
@@ -134,7 +335,7 @@ body {
 }
 
 .mdc-swal-cancel:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -142,9 +343,35 @@ body {
     scroll-behavior: auto;
   }
 
+  .page-enter,
+  .panel-swap-enter,
+  .hero-photo-settle,
+  .hero-stagger-1,
+  .hero-stagger-2,
+  .hero-stagger-3,
+  .hero-stagger-4,
+  .mdc-swal-show,
+  .mdc-swal-hide {
+    animation: none !important;
+  }
+
+  .reveal-item,
+  .reveal-item[data-visible="false"],
+  .reveal-item[data-visible="true"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
   .btn-press,
-  .btn-press:active {
-    transition: none;
-    transform: none;
+  .btn-press:active,
+  .card-hover-light,
+  .card-hover-light:hover,
+  .card-hover-dark,
+  .card-hover-dark:hover,
+  .media-zoom-img,
+  .nav-underline {
+    transition: none !important;
+    transform: none !important;
   }
 }

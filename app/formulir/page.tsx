@@ -36,7 +36,7 @@ export default function FormulirPage() {
           </div>
 
           {/* Right: Sekretariat & Crisis Center Dark Monolith */}
-          <aside className="dark-surface shadow-bridge flex flex-col gap-[18px] rounded-[14px] border-[1.5px] border-[#2A2A2A] bg-[#141414] p-[28px] text-white">
+          <aside className="dark-surface card-hover-dark shadow-bridge flex flex-col gap-[18px] rounded-[14px] border-[1.5px] border-[#2A2A2A] bg-[#141414] p-[28px] text-white">
             <div>
               <span className="inline-block rounded-[6px] border border-[#525252] bg-[#262626] px-[12px] py-[6px] text-[13px] leading-none font-bold text-white uppercase">
                 SEKRETARIAT & CRISIS CENTER
